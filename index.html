@@ -6,7 +6,7 @@
 <title>Registro de Asistencia</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Syne+Mono&family=Inter:wght@300;400;500&display=swap');
-
+ 
 :root {
   --bg:      #08090a;
   --s1:      #111315;
@@ -20,14 +20,14 @@
   --muted:   #6b7280;
   --radius:  14px;
 }
-
+ 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
+ 
 body {
   background: var(--bg); color: var(--text);
   font-family: 'Inter', sans-serif; min-height: 100dvh; overflow-x: hidden;
 }
-
+ 
 header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 20px; border-bottom: 1px solid var(--border);
@@ -45,7 +45,7 @@ header {
 }
 @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
 #reloj { font-family: 'Syne Mono', monospace; font-size: 0.78rem; color: var(--muted); }
-
+ 
 /* CONFIG BANNER */
 #config-banner {
   background: #1a1200; border-bottom: 1px solid var(--warn);
@@ -53,7 +53,7 @@ header {
   text-align: center; display: none;
 }
 #config-banner a { color: var(--warn); font-weight: 700; }
-
+ 
 .tabs {
   display: flex; background: var(--s1);
   border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none;
@@ -67,10 +67,10 @@ header {
   border-bottom: 2px solid transparent; transition: all .2s; white-space: nowrap;
 }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-
+ 
 .panel { display: none; padding: 20px 16px; }
 .panel.active { display: block; }
-
+ 
 .card {
   background: var(--s1); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
@@ -79,7 +79,7 @@ header {
   font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
   letter-spacing: 0.02em; margin-bottom: 16px; color: var(--accent);
 }
-
+ 
 .field { margin-bottom: 14px; }
 label {
   display: block; font-size: 0.7rem; font-weight: 500;
@@ -91,7 +91,7 @@ select, input[type="text"], input[type="password"], input[type="number"] {
   font-size: 1rem; padding: 12px 14px; outline: none; transition: border-color .2s; -webkit-appearance: none;
 }
 select:focus, input:focus { border-color: var(--accent); }
-
+ 
 /* PIN */
 .pin-display { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
 .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); transition: all .15s; }
@@ -106,7 +106,7 @@ select:focus, input:focus { border-color: var(--accent); }
 .pin-btn:active { background: var(--accent); color: var(--bg); transform: scale(.94); }
 .pin-btn.del { color: var(--warn); }
 .pin-btn.ok  { background: var(--accent); color: var(--bg); font-size: .85rem; }
-
+ 
 /* CÁMARA */
 .cam-wrap {
   position: relative; border-radius: 12px; overflow: hidden;
@@ -131,7 +131,7 @@ select:focus, input:focus { border-color: var(--accent); }
   object-fit: cover; border: 2px solid var(--success); box-shadow: 0 0 12px var(--success);
   display: block; margin: 0 auto 14px;
 }
-
+ 
 /* BOTONES */
 .btn {
   width: 100%; padding: 14px; border: none; border-radius: 10px;
@@ -145,7 +145,7 @@ select:focus, input:focus { border-color: var(--accent); }
 .btn-success { background: var(--success); color: #002a15; }
 .btn-danger  { background: var(--danger); color: #fff; }
 .btn-ghost   { background: var(--s2); color: var(--text); border: 1px solid var(--border); }
-
+ 
 /* TIPO */
 .tipo-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .tipo-btn {
@@ -156,13 +156,13 @@ select:focus, input:focus { border-color: var(--accent); }
 }
 .tipo-btn.sel-e { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,.08); }
 .tipo-btn.sel-s { border-color: var(--warn);   color: var(--warn);   background: rgba(255,183,0,.08); }
-
+ 
 /* STEPS */
 .steps { display: flex; gap: 8px; margin-bottom: 20px; justify-content: center; }
 .step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: all .3s; }
 .step-dot.done   { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
 .step-dot.active { background: var(--accent); transform: scale(1.4); box-shadow: 0 0 10px var(--accent); }
-
+ 
 /* HISTORIAL */
 .registro-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .registro-item:last-child { border-bottom: none; }
@@ -174,7 +174,7 @@ select:focus, input:focus { border-color: var(--accent); }
 .badge { padding: 3px 10px; border-radius: 20px; font-family: 'Syne', sans-serif; font-size: .7rem; font-weight: 700; flex-shrink: 0; }
 .badge-e { background: rgba(0,229,255,.12); color: var(--accent); }
 .badge-s { background: rgba(255,183,0,.12);  color: var(--warn); }
-
+ 
 /* ESTADO */
 .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
 .stat-card { background: var(--s1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 10px; text-align: center; }
@@ -188,7 +188,7 @@ select:focus, input:focus { border-color: var(--accent); }
 .estado-tag    { font-size: .65rem; font-weight: 600; font-family: 'Syne', sans-serif; }
 .tag-dentro { color: var(--success); }
 .tag-fuera  { color: var(--muted); }
-
+ 
 /* ADMIN */
 .admin-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
 .admin-item:last-child { border-bottom: none; }
@@ -198,17 +198,17 @@ select:focus, input:focus { border-color: var(--accent); }
 .add-row input { flex: 1; min-width: 120px; }
 .add-row input[type="number"] { max-width: 90px; }
 .btn-add { background: var(--accent); border: none; border-radius: 9px; color: var(--bg); font-family: 'Syne', sans-serif; font-size: .88rem; font-weight: 700; padding: 12px 16px; cursor: pointer; white-space: nowrap; }
-
+ 
 /* URL input */
 .url-input-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
 .url-input-wrap input { flex: 1; font-size: .8rem; padding: 10px 12px; }
 .btn-save-url { background: var(--accent); border: none; border-radius: 9px; color: var(--bg); font-family: 'Syne', sans-serif; font-size: .82rem; font-weight: 700; padding: 10px 14px; cursor: pointer; white-space: nowrap; }
-
+ 
 /* LOADER */
 .loader { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinner-full { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px; gap: 14px; color: var(--muted); font-size: .88rem; }
-
+ 
 /* TOAST */
 #toast {
   position: fixed; bottom: 24px; left: 50%;
@@ -225,23 +225,23 @@ select:focus, input:focus { border-color: var(--accent); }
 </style>
 </head>
 <body>
-
+ 
 <div id="config-banner">
   ⚙️ Configura la URL de Apps Script en la pestaña <b>Admin</b> para conectar los datos.
 </div>
-
+ 
 <header>
   <div class="logo"><div class="logo-dot"></div>ACCESO</div>
   <div id="reloj"></div>
 </header>
-
+ 
 <div class="tabs">
   <button class="tab active" onclick="showTab('registrar',this)">Registrar</button>
   <button class="tab" onclick="showTab('estado',this)">Estado</button>
   <button class="tab" onclick="showTab('historial',this)">Historial</button>
   <button class="tab" onclick="showTab('admin',this)">Admin</button>
 </div>
-
+ 
 <!-- ════ REGISTRAR ════ -->
 <div id="panel-registrar" class="panel active">
   <div id="step1" class="card">
@@ -251,7 +251,7 @@ select:focus, input:focus { border-color: var(--accent); }
       <div class="tipo-btn" id="btn-s" onclick="selTipo('Salida')">🚪<br>Salida</div>
     </div>
   </div>
-
+ 
   <div id="step2" class="card" style="display:none">
     <div class="card-title">¿Quién eres?</div>
     <div class="field">
@@ -261,14 +261,14 @@ select:focus, input:focus { border-color: var(--accent); }
       </select>
     </div>
   </div>
-
+ 
   <div id="step3" class="card" style="display:none">
     <div class="card-title">Ingresa tu PIN</div>
     <div class="pin-display" id="pin-display"></div>
     <div class="pin-pad"     id="pin-pad"></div>
     <p style="text-align:center;font-size:.72rem;color:var(--muted);margin-top:12px">PIN de 4 dígitos asignado por el administrador</p>
   </div>
-
+ 
   <div id="step4" class="card" style="display:none">
     <div class="card-title">Toma tu selfie</div>
     <p class="cam-hint">Coloca tu rostro dentro del marco y presiona capturar</p>
@@ -280,7 +280,7 @@ select:focus, input:focus { border-color: var(--accent); }
     <button class="btn btn-primary" onclick="capturar()">📸 Capturar selfie</button>
     <button class="btn btn-ghost"   onclick="iniciarCam()">↺ Reintentar cámara</button>
   </div>
-
+ 
   <div id="step5" class="card" style="display:none">
     <div class="card-title">Confirmar registro</div>
     <img id="selfie-prev" class="selfie-preview" src="" alt="selfie">
@@ -291,7 +291,7 @@ select:focus, input:focus { border-color: var(--accent); }
     <button class="btn btn-success" id="btn-confirmar" onclick="confirmar()">✔ Confirmar</button>
     <button class="btn btn-ghost" onclick="cancelar()">✕ Cancelar</button>
   </div>
-
+ 
   <div class="steps" id="steps">
     <div class="step-dot active"></div>
     <div class="step-dot"></div>
@@ -299,7 +299,7 @@ select:focus, input:focus { border-color: var(--accent); }
     <div class="step-dot"></div>
   </div>
 </div>
-
+ 
 <!-- ════ ESTADO ════ -->
 <div id="panel-estado" class="panel">
   <div class="stats-row">
@@ -312,7 +312,7 @@ select:focus, input:focus { border-color: var(--accent); }
     <div id="estado-grid" class="estado-grid"></div>
   </div>
 </div>
-
+ 
 <!-- ════ HISTORIAL ════ -->
 <div id="panel-historial" class="panel">
   <div class="filtros">
@@ -329,10 +329,10 @@ select:focus, input:focus { border-color: var(--accent); }
     <div id="hist-empty" class="empty" style="display:none">Sin registros todavía.</div>
   </div>
 </div>
-
+ 
 <!-- ════ ADMIN ════ -->
 <div id="panel-admin" class="panel">
-
+ 
   <!-- URL CONFIG -->
   <div class="card">
     <div class="card-title" style="color:var(--warn)">⚙️ Conexión Apps Script</div>
@@ -345,7 +345,7 @@ select:focus, input:focus { border-color: var(--accent); }
     </div>
     <p id="url-status" style="font-size:.75rem;color:var(--muted)"></p>
   </div>
-
+ 
   <!-- LOGIN ADMIN -->
   <div id="admin-lock" class="card" style="text-align:center">
     <div class="card-title" style="text-align:center">🔒 Administrador</div>
@@ -356,7 +356,7 @@ select:focus, input:focus { border-color: var(--accent); }
     <button class="btn btn-primary" onclick="adminLogin()">Entrar</button>
     <p style="font-size:.7rem;color:var(--muted);margin-top:12px">Contraseña por defecto: <b style="color:var(--warn)">admin123</b></p>
   </div>
-
+ 
   <div id="admin-panel" style="display:none">
     <div class="card">
       <div class="card-title">Personas registradas</div>
@@ -372,9 +372,9 @@ select:focus, input:focus { border-color: var(--accent); }
     </div>
   </div>
 </div>
-
+ 
 <div id="toast"></div>
-
+ 
 <script>
 // ─────────────────────────
 // CONFIG
@@ -385,7 +385,7 @@ let personas  = [];
 let registros = [];
 let stream    = null;
 let flujo = { tipo:null, persona:null, pin:'', foto:null };
-
+ 
 // Mostrar banner si no hay URL configurada
 function checkURLConfig() {
   const banner = document.getElementById('config-banner');
@@ -394,7 +394,7 @@ function checkURLConfig() {
   const inp = document.getElementById('apps-script-url');
   if (inp && API_URL) { inp.value = API_URL; document.getElementById('url-status').textContent = '✅ URL configurada'; }
 }
-
+ 
 function guardarURL() {
   const val = document.getElementById('apps-script-url').value.trim();
   if (!val.includes('script.google.com')) { toast('⚠ URL inválida'); return; }
@@ -405,18 +405,52 @@ function guardarURL() {
   toast('✅ URL guardada. Cargando personas...');
   init();
 }
-
+ 
 // ─────────────────────────
 // API
 // ─────────────────────────
 async function call(action, payload) {
   if (!API_URL) { toast('⚠ Configura la URL de Apps Script en Admin'); throw new Error('Sin URL'); }
-  const url = `${API_URL}?action=${action}&payload=${encodeURIComponent(JSON.stringify(payload||{}))}`;
-  const res  = await fetch(url, { redirect: 'follow' });
-  const data = await res.json();
-  return data;
+ 
+  // Peticiones con foto usan POST (la foto es muy grande para GET)
+  const tieneFoto = payload && payload.foto && payload.foto.length > 100;
+ 
+  if (tieneFoto) {
+    // Reducir calidad de la foto antes de enviar
+    if (payload.foto) payload.foto = await reducirFoto(payload.foto);
+ 
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' }, // text/plain evita preflight CORS
+      body: JSON.stringify({ action, payload }),
+      redirect: 'follow'
+    });
+    return await res.json();
+  } else {
+    const url = `${API_URL}?action=${action}&payload=${encodeURIComponent(JSON.stringify(payload||{}))}`;
+    const res  = await fetch(url, { redirect: 'follow' });
+    return await res.json();
+  }
 }
-
+ 
+// Reduce la foto a máximo 320x240 y calidad 0.4 para que quepa en Sheets
+function reducirFoto(dataUrl) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 320, maxH = 240;
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      if (h > maxH) { w = Math.round(w * maxH / h); h = maxH; }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve(c.toDataURL('image/jpeg', 0.4));
+    };
+    img.src = dataUrl;
+  });
+}
+ 
 // ─────────────────────────
 // RELOJ
 // ─────────────────────────
@@ -427,7 +461,7 @@ function tick() {
     '  ' + n.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 }
 setInterval(tick,1000); tick();
-
+ 
 // ─────────────────────────
 // INICIO
 // ─────────────────────────
@@ -438,10 +472,10 @@ async function init() {
     renderSelect();
   } catch(e) { toast('⚠ Error al conectar con Apps Script'); }
 }
-
+ 
 checkURLConfig();
 init();
-
+ 
 // ─────────────────────────
 // TABS
 // ─────────────────────────
@@ -456,7 +490,7 @@ function showTab(id, el) {
   if (id==='historial') cargarHistorial();
   if (id==='admin')     { checkURLConfig(); renderAdminPersonas(); }
 }
-
+ 
 // ─────────────────────────
 // FLUJO
 // ─────────────────────────
@@ -469,7 +503,7 @@ function resetFlujo() {
   document.getElementById('btn-s').className = 'tipo-btn';
   renderSteps(1);
 }
-
+ 
 function renderSteps(active) {
   document.querySelectorAll('.step-dot').forEach((d,i)=>{
     d.className = 'step-dot';
@@ -477,14 +511,14 @@ function renderSteps(active) {
     else if (i+1===active) d.classList.add('active');
   });
 }
-
+ 
 function goStep(n) {
   ['step1','step2','step3','step4','step5'].forEach((id,i)=>{
     document.getElementById(id).style.display = i+1===n?'block':'none';
   });
   renderSteps(n); window.scrollTo(0,0);
 }
-
+ 
 function renderSelect() {
   const sel = document.getElementById('sel-persona');
   sel.innerHTML = '<option value="">— Seleccionar —</option>';
@@ -493,21 +527,21 @@ function renderSelect() {
     o.value = p.nombre; o.textContent = p.nombre; sel.appendChild(o);
   });
 }
-
+ 
 function selTipo(t) {
   flujo.tipo = t;
   document.getElementById('btn-e').className = 'tipo-btn'+(t==='Entrada'?' sel-e':'');
   document.getElementById('btn-s').className = 'tipo-btn'+(t==='Salida'?' sel-s':'');
   setTimeout(()=>goStep(2),180);
 }
-
+ 
 function onSelPersona() {
   const v = document.getElementById('sel-persona').value;
   if (!v) return;
   flujo.persona = v; flujo.pin = '';
   renderPinPad(); setTimeout(()=>goStep(3),180);
 }
-
+ 
 // PIN
 function renderPinPad() {
   const disp = document.getElementById('pin-display');
@@ -526,7 +560,7 @@ function renderPinPad() {
     pad.appendChild(b);
   });
 }
-
+ 
 function pinPress(k) {
   if (k==='⌫') { flujo.pin=flujo.pin.slice(0,-1); }
   else if (k==='✓') { verificarPin(); return; }
@@ -537,7 +571,7 @@ function pinPress(k) {
   }
   renderPinPad();
 }
-
+ 
 function verificarPin() {
   const p = personas.find(p=>p.nombre===flujo.persona);
   if (!p || flujo.pin !== String(p.pin)) {
@@ -546,7 +580,7 @@ function verificarPin() {
   toast('✅ PIN correcto');
   setTimeout(()=>{ goStep(4); iniciarCam(); }, 350);
 }
-
+ 
 // CÁMARA
 async function iniciarCam() {
   stopCam();
@@ -559,13 +593,13 @@ async function iniciarCam() {
     toast('⚠ Permite el acceso a la cámara en tu navegador');
   }
 }
-
+ 
 function stopCam() {
   if (stream) { stream.getTracks().forEach(t=>t.stop()); stream=null; }
   const v = document.getElementById('video');
   if (v) v.srcObject = null;
 }
-
+ 
 function capturar() {
   const video=document.getElementById('video'), canvas=document.getElementById('canvas');
   canvas.width=video.videoWidth||320; canvas.height=video.videoHeight||240;
@@ -581,7 +615,7 @@ function capturar() {
     new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
   goStep(5);
 }
-
+ 
 async function confirmar() {
   const btn = document.getElementById('btn-confirmar');
   btn.disabled=true; btn.innerHTML='<span class="loader"></span> Guardando...';
@@ -594,9 +628,9 @@ async function confirmar() {
     btn.disabled=false; btn.textContent='✔ Confirmar';
   }
 }
-
+ 
 function cancelar() { resetFlujo(); }
-
+ 
 // ─────────────────────────
 // ESTADO
 // ─────────────────────────
@@ -607,7 +641,7 @@ async function cargarEstado() {
     personas=pers; registros=regs; renderEstado();
   } catch(e) { toast('⚠ Error al cargar estado'); }
 }
-
+ 
 function renderEstado() {
   const estado={};
   [...registros].reverse().forEach(r=>{ if(!estado[r.persona]) estado[r.persona]=r; });
@@ -625,7 +659,7 @@ function renderEstado() {
     grid.appendChild(div);
   });
 }
-
+ 
 // ─────────────────────────
 // HISTORIAL
 // ─────────────────────────
@@ -635,7 +669,7 @@ async function cargarHistorial() {
   try { registros=await call('getRegistros',{limit:200}); filtrarHistorial(); }
   catch(e) { toast('⚠ Error al cargar historial'); }
 }
-
+ 
 function filtrarHistorial() {
   const nombre=document.getElementById('f-nombre').value.toLowerCase();
   const tipo=document.getElementById('f-tipo').value;
@@ -651,7 +685,7 @@ function filtrarHistorial() {
     list.appendChild(div);
   });
 }
-
+ 
 function exportarCSV() {
   const cols=['Persona','Tipo','Fecha','Hora'];
   const rows=registros.map(r=>[r.persona,r.tipo,r.fecha,r.hora]);
@@ -661,7 +695,7 @@ function exportarCSV() {
   a.download=`asistencia_${new Date().toISOString().slice(0,10)}.csv`; a.click();
   toast('📄 CSV exportado');
 }
-
+ 
 // ─────────────────────────
 // ADMIN
 // ─────────────────────────
@@ -708,7 +742,7 @@ async function eliminarPersona(nombre) {
   try { await call('eliminarPersona',{nombre}); toast(`🗑 "${nombre}" eliminado`); await cargarAdminPersonas(); }
   catch(e) { toast('⚠ Error al eliminar'); }
 }
-
+ 
 // ─────────────────────────
 // TOAST
 // ─────────────────────────
